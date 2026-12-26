@@ -16,6 +16,18 @@
 </head>
 
 <body>
+    <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480" fetchpriority="high"></div>
+    <script>
+        (() => {
+            const splash = document.getElementById("splash");
+            const remove = () => splash.remove();
+            splash.addEventListener("animationend", (event) => {
+                if (event.target === splash) remove();
+            });
+            splash.addEventListener("click", remove);
+            setTimeout(remove, 1800); // safety net when animations don't run
+        })();
+    </script>
     <div class="game-shell">
         <!-- Top Panel -->
         <header class="top-panel">
@@ -222,10 +234,11 @@
         </section>
 
         <footer class="footer">
-            <p>Copyright © Coin999-長長久久 隊伍</p>
+            <p>Copyright © <span id="copyrightYear">2026</span> 大佬群 製作</p>
         </footer>
     </div>
 
+    <script>document.getElementById("copyrightYear").textContent = new Date().getFullYear();</script>
     <script src="app.js"></script>
 </body>
 

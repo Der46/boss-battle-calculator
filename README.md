@@ -61,4 +61,4 @@ boss-battle-calculator/
 
 ## 版權 Copyright
 
-Copyright © Coin999-長長久久 隊伍
+Copyright © 大佬群 製作
