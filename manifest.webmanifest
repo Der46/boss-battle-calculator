@@ -1,6 +1,6 @@
 {
-    "name": "Monster Battle Warning Tool",
-    "short_name": "Boss Battle",
+    "name": "首領戰計算機",
+    "short_name": "首領戰",
     "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#1e1624",

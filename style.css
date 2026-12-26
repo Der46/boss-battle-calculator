@@ -65,7 +65,6 @@ button {
 .top-panel {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
 
     padding: 14px 18px;
@@ -76,10 +75,77 @@ button {
     box-shadow: var(--card-shadow);
 }
 
-.top-left {
+.home-link,
+.language-box {
     display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+
+    min-width: 48px;
+    min-height: 48px;
+    border: 3px solid #9d6937;
+    border-radius: 999px;
+
+    color: #4d2d18;
+    background: #fff0bd;
+    font-size: 0.95rem;
+    font-weight: 900;
+}
+
+.home-link {
+    padding: 0 16px 0 12px;
+    text-decoration: none;
+}
+
+.home-link:hover,
+.language-box:hover {
+    background: #fff8dc;
+}
+
+.home-link:focus-visible,
+.language-box:focus-within {
+    outline: 3px solid #44291b;
+    outline-offset: 2px;
+}
+
+.home-link svg,
+.language-box svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.credit {
+    margin: 4px 0 0;
+    color: #5a351d;
+    font-size: 0.8rem;
+    font-weight: 900;
+    word-break: keep-all;
+}
+
+.current-stage {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.current-stage .small-label {
+    margin: 0;
+    color: #5a351d;
 }
 
 .round-badge {
@@ -113,24 +179,24 @@ h1 {
 }
 
 .language-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    position: relative;
+    padding: 0 8px 0 12px;
+}
 
-    color: #5a351d;
-    font-size: 0.9rem;
-    font-weight: 900;
+/* 手機版只顯示短名稱，select 透明蓋在上面 */
+.language-short {
+    display: none;
 }
 
 .language-box select {
-    min-width: 120px;
-    border: 3px solid #9d6937;
-    border-radius: 999px;
-    padding: 8px 12px;
+    min-height: 42px;
+    border: 0;
 
-    color: #4d2d18;
-    background: #fff0bd;
+    color: inherit;
+    background: transparent;
+    font-weight: 900;
     outline: none;
+    cursor: pointer;
 }
 
 /* Stage */
@@ -234,8 +300,7 @@ h1 {
 }
 
 .custom-hp-wrap input:focus,
-.input-grid input:focus,
-.language-box select:focus {
+.input-grid input:focus {
     border-color: #ffcf54;
     box-shadow: 0 0 0 4px rgba(255, 221, 103, 0.35);
 }
@@ -843,8 +908,13 @@ h1 {
         width: min(720px, calc(100% - 28px));
     }
 
+    /* 目前關卡在下方的關卡列已有標示，窄螢幕把空間留給名稱 */
+    .current-stage {
+        display: none;
+    }
+
     .battle-scene {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
         min-height: auto;
     }
@@ -886,22 +956,51 @@ h1 {
         padding: 12px;
     }
 
-    .top-panel,
+    .top-panel {
+        gap: 8px;
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+    .home-link {
+        padding: 0;
+    }
+
+    .home-link span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .credit {
+        margin-top: 2px;
+        font-size: 0.75rem;
+    }
+
     .panel-header {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .top-left {
-        align-items: flex-start;
-    }
-
     .language-box {
-        justify-content: space-between;
+        gap: 5px;
+        padding: 0 10px;
     }
 
+    .language-short {
+        display: block;
+    }
+
+    /* 16px 以上，避免 iOS 點選時放大頁面 */
     .language-box select {
-        flex: 1;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        font-size: 16px;
+        opacity: 0;
     }
 
     .version-switch {
@@ -909,7 +1008,7 @@ h1 {
     }
 
     .battle-scene {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
         gap: 12px;
 
@@ -1023,7 +1122,7 @@ h1 {
     }
 
     h1 {
-        font-size: clamp(1.1rem, 7vw, 1.75rem);
+        font-size: clamp(1.05rem, 5.6vw, 1.6rem);
     }
 }
 
@@ -1132,15 +1231,5 @@ h1 {
 
     .player-sword {
         transform: translateY(-18px) rotate(10deg);
-    }
-
-    .round-badge {
-        width: 50px;
-        height: 50px;
-        font-size: 1.1rem;
-    }
-
-    h1 {
-        font-size: 1.15rem;
     }
 }
