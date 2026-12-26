@@ -41,9 +41,13 @@ const TIMER_TICK_MS = 250;
 const DAMAGE_PER_TOKEN = 60;
 
 const i18n = {
-    zh: {
+    "zh-Hant": {
+        home: "首頁",
+        credit: "大佬群製作",
+        customHpPlaceholder: "例如：5000000",
+        minutesPlaceholder: "請輸入分鐘",
         stageInfo: "關卡資訊",
-        appTitle: "怪物攻擊提醒工具",
+        appTitle: "首領戰計算機",
         language: "語言",
         version12: "12關版本",
         version16: "16關版本",
@@ -76,8 +80,12 @@ const i18n = {
     },
 
     en: {
+        home: "Home",
+        credit: "Made by 大佬群",
+        customHpPlaceholder: "e.g. 5000000",
+        minutesPlaceholder: "Enter minutes",
         stageInfo: "Stage Info",
-        appTitle: "Monster Attack Reminder",
+        appTitle: "Boss Battle Calculator",
         language: "Language",
         version12: "12-Stage Version",
         version16: "16-Stage Version",
@@ -110,8 +118,12 @@ const i18n = {
     },
 
     vi: {
+        home: "Trang chủ",
+        credit: "Thực hiện bởi 大佬群",
+        customHpPlaceholder: "Ví dụ: 5000000",
+        minutesPlaceholder: "Nhập số phút",
         stageInfo: "Thông tin ải",
-        appTitle: "Công cụ nhắc tấn công của quái",
+        appTitle: "Máy tính Boss Battle",
         language: "Ngôn ngữ",
         version12: "Phiên bản 12 ải",
         version16: "Phiên bản 16 ải",
@@ -141,11 +153,284 @@ const i18n = {
         analysisAlarmMuted: "Đã tắt cảnh báo, nhưng chu kỳ tấn công đầy đủ vẫn dưới 10 phút.",
         analysisFinished: "Chu kỳ tấn công đầy đủ đã kết thúc. Hãy nhập lại thời gian tấn công tiếp theo.",
         customStage: "Tùy chỉnh"
+    },
+
+    ja: {
+        home: "ホーム",
+        credit: "大佬群 制作",
+        customHpPlaceholder: "例：5000000",
+        minutesPlaceholder: "分を入力",
+        stageInfo: "ステージ情報",
+        appTitle: "ボスバトル計算機",
+        language: "言語",
+        version12: "12ステージ版",
+        version16: "16ステージ版",
+        customHp: "カスタムHP",
+        customMonsterHp: "モンスターの最大HPを設定",
+        nextAttackWarning: "次の攻撃まで",
+        soundOn: "サウンドON",
+        soundOff: "サウンドOFF",
+        stopAlarm: "アラームを止める",
+        inputArea: "データ入力",
+        battleSettings: "バトル状況の設定",
+        reset: "リセット",
+        expectedKillTokens: "撃破に必要なトークン（目安）",
+        monsterCurrentHp: "モンスターの現在HP",
+        nextAttackMinutes: "次の攻撃までの時間（分）",
+        monsterMaxHp: "モンスターの最大HP",
+        monsterRemainingHp: "モンスターの残りHP",
+        nextAttackCountdown: "次の攻撃までの残り時間",
+        shieldCount: "シールド数",
+        fullAttackCycle: "全攻撃サイクルの終了まで",
+        fullAttackCycleCountdown: "全攻撃サイクルの残り時間",
+        ruleTitle: "攻撃ルール",
+        ruleText: "シールドは最初3個です。全攻撃サイクル = 次の攻撃までの時間 + 15 × シールド数。次の攻撃までの時間を入力するとカウントダウンが始まります。最初は入力した時間から数え、0になると以後は15分ごとに数え直します。全攻撃サイクルの残りが10分を切ると、手動で止めるまでアラームが鳴り続けます。撃破の目安は3倍ベットで計算：トークン1枚で約60ダメージ。",
+        analysisIdle: "次の攻撃までの時間を入力すると、カウントダウンとアラーム判定が始まります。",
+        analysisCounting: "カウントダウン中。次の攻撃まで {nextTime}、全攻撃サイクルの残り {fullTime}。残り10分を切るとアラームが鳴ります。",
+        analysisAttackNow: "警告：全攻撃サイクルの残りが10分を切りました。「アラームを止める」を押すまで鳴り続けます！",
+        analysisAlarmMuted: "アラームは停止中ですが、全攻撃サイクルの残りはまだ10分未満です。",
+        analysisFinished: "全攻撃サイクルが終了しました。次の攻撃までの時間を入力し直してください。",
+        customStage: "カスタム"
+    },
+
+    ko: {
+        home: "홈",
+        credit: "大佬群 제작",
+        customHpPlaceholder: "예: 5000000",
+        minutesPlaceholder: "분 입력",
+        stageInfo: "스테이지 정보",
+        appTitle: "보스전 계산기",
+        language: "언어",
+        version12: "12스테이지 버전",
+        version16: "16스테이지 버전",
+        customHp: "몬스터 체력 직접 설정",
+        customMonsterHp: "몬스터 최대 체력 직접 입력",
+        nextAttackWarning: "다음 공격까지",
+        soundOn: "소리 켜짐",
+        soundOff: "소리 꺼짐",
+        stopAlarm: "알람 끄기",
+        inputArea: "데이터 입력",
+        battleSettings: "전투 상태 설정",
+        reset: "초기화",
+        expectedKillTokens: "처치에 필요한 예상 토큰",
+        monsterCurrentHp: "몬스터 현재 체력",
+        nextAttackMinutes: "다음 공격까지 시간(분)",
+        monsterMaxHp: "몬스터 최대 체력",
+        monsterRemainingHp: "몬스터 남은 체력",
+        nextAttackCountdown: "다음 공격까지 남은 시간",
+        shieldCount: "방패 수",
+        fullAttackCycle: "전체 공격 주기 종료까지",
+        fullAttackCycleCountdown: "전체 공격 주기 남은 시간",
+        ruleTitle: "공격 규칙",
+        ruleText: "방패는 기본 3개입니다. 전체 공격 주기 = 다음 공격까지 시간 + 15 × 방패 수. 다음 공격까지 시간을 입력해야 카운트다운이 시작됩니다. 처음에는 입력한 시간부터 세고, 0이 되면 이후 15분씩 다시 셉니다. 전체 공격 주기가 10분 미만으로 남으면 직접 끌 때까지 알람이 계속 울립니다. 처치 예상은 3배 베팅 기준으로, 토큰 1개당 몬스터 체력 약 60입니다.",
+        analysisIdle: "다음 공격까지 시간을 입력하면 카운트다운과 알람 확인이 시작됩니다.",
+        analysisCounting: "카운트다운 중입니다. 다음 공격까지 {nextTime}, 전체 공격 주기는 {fullTime} 남았습니다. 전체 주기가 10분 미만이 되면 알람이 울립니다.",
+        analysisAttackNow: "경고: 전체 공격 주기가 10분 미만으로 남았습니다. 알람 끄기를 누를 때까지 알람이 계속 울립니다!",
+        analysisAlarmMuted: "알람을 껐지만 전체 공격 주기는 아직 10분 미만입니다.",
+        analysisFinished: "전체 공격 주기가 끝났습니다. 다음 공격까지 시간을 다시 입력하세요.",
+        customStage: "직접 설정"
+    },
+
+    th: {
+        home: "หน้าแรก",
+        credit: "จัดทำโดย 大佬群",
+        customHpPlaceholder: "เช่น 5000000",
+        minutesPlaceholder: "กรอกจำนวนนาที",
+        stageInfo: "ข้อมูลด่าน",
+        appTitle: "เครื่องคำนวณบอส",
+        language: "ภาษา",
+        version12: "แบบ 12 ด่าน",
+        version16: "แบบ 16 ด่าน",
+        customHp: "กำหนด HP มอนสเตอร์เอง",
+        customMonsterHp: "HP สูงสุดของมอนสเตอร์ที่กำหนดเอง",
+        nextAttackWarning: "โจมตีครั้งถัดไปใน",
+        soundOn: "เปิดเสียงอยู่",
+        soundOff: "ปิดเสียงอยู่",
+        stopAlarm: "ปิดสัญญาณเตือน",
+        inputArea: "กรอกข้อมูล",
+        battleSettings: "ตั้งค่าสถานะการต่อสู้",
+        reset: "รีเซ็ต",
+        expectedKillTokens: "โทเค็นที่คาดว่าต้องใช้",
+        monsterCurrentHp: "HP ปัจจุบันของมอนสเตอร์",
+        nextAttackMinutes: "เวลาถึงการโจมตีครั้งถัดไป (นาที)",
+        monsterMaxHp: "HP สูงสุดของมอนสเตอร์",
+        monsterRemainingHp: "HP ที่เหลือของมอนสเตอร์",
+        nextAttackCountdown: "เวลาที่เหลือก่อนโจมตีครั้งถัดไป",
+        shieldCount: "จำนวนโล่",
+        fullAttackCycle: "นับถอยหลังรอบโจมตีทั้งหมด",
+        fullAttackCycleCountdown: "เวลาที่เหลือของรอบโจมตีทั้งหมด",
+        ruleTitle: "กติกาการโจมตี",
+        ruleText: "เริ่มต้นมีโล่ 3 อัน รอบโจมตีทั้งหมด = เวลาถึงการโจมตีครั้งถัดไป + 15 × จำนวนโล่ ระบบจะเริ่มนับถอยหลังหลังจากกรอกเวลาถึงการโจมตีครั้งถัดไป โดยนับจากเวลาที่กรอกก่อน เมื่อครบแล้วจะนับใหม่รอบละ 15 นาที เมื่อรอบโจมตีทั้งหมดเหลือน้อยกว่า 10 นาที สัญญาณเตือนจะดังต่อเนื่องจนกว่าจะกดปิดเอง การประเมินจำนวนโทเค็นคิดที่ตัวคูณ 3 เท่า: 1 โทเค็นเท่ากับ HP มอนสเตอร์ประมาณ 60",
+        analysisIdle: "กรอกเวลาถึงการโจมตีครั้งถัดไปเพื่อเริ่มนับถอยหลังและตรวจสอบสัญญาณเตือน",
+        analysisCounting: "กำลังนับถอยหลัง โจมตีครั้งถัดไปในอีก {nextTime} รอบโจมตีทั้งหมดเหลือ {fullTime} สัญญาณเตือนจะดังเมื่อรอบทั้งหมดเหลือน้อยกว่า 10 นาที",
+        analysisAttackNow: "เตือน: รอบโจมตีทั้งหมดเหลือน้อยกว่า 10 นาที สัญญาณเตือนจะดังจนกว่าคุณจะกดปิดสัญญาณเตือน!",
+        analysisAlarmMuted: "ปิดสัญญาณเตือนแล้ว แต่รอบโจมตีทั้งหมดยังเหลือน้อยกว่า 10 นาที",
+        analysisFinished: "รอบโจมตีทั้งหมดสิ้นสุดแล้ว กรุณากรอกเวลาถึงการโจมตีครั้งถัดไปอีกครั้ง",
+        customStage: "กำหนดเอง"
+    },
+
+    id: {
+        home: "Beranda",
+        credit: "Dibuat oleh 大佬群",
+        customHpPlaceholder: "Contoh: 5000000",
+        minutesPlaceholder: "Isi menit",
+        stageInfo: "Info Level",
+        appTitle: "Kalkulator Boss Battle",
+        language: "Bahasa",
+        version12: "Versi 12 Level",
+        version16: "Versi 16 Level",
+        customHp: "Atur HP Monster Sendiri",
+        customMonsterHp: "HP Maksimum Monster (Kustom)",
+        nextAttackWarning: "Serangan Berikutnya",
+        soundOn: "Suara Aktif",
+        soundOff: "Suara Mati",
+        stopAlarm: "Matikan Alarm",
+        inputArea: "Input Data",
+        battleSettings: "Pengaturan Status Pertarungan",
+        reset: "Reset",
+        expectedKillTokens: "Perkiraan Token untuk Mengalahkan Monster",
+        monsterCurrentHp: "HP Monster Saat Ini",
+        nextAttackMinutes: "Waktu ke Serangan Berikutnya (menit)",
+        monsterMaxHp: "HP Maksimum Monster",
+        monsterRemainingHp: "Sisa HP Monster",
+        nextAttackCountdown: "Sisa Waktu ke Serangan Berikutnya",
+        shieldCount: "Jumlah Perisai",
+        fullAttackCycle: "Seluruh Siklus Serangan",
+        fullAttackCycleCountdown: "Sisa Waktu Seluruh Siklus Serangan",
+        ruleTitle: "Aturan Serangan",
+        ruleText: "Karakter mulai dengan 3 perisai. Seluruh siklus serangan = waktu ke serangan berikutnya + 15 × jumlah perisai. Hitung mundur baru dimulai setelah waktu ke serangan berikutnya diisi. Hitungan pertama memakai waktu yang diisi, lalu diulang setiap 15 menit setelah mencapai nol. Jika sisa seluruh siklus kurang dari 10 menit, alarm terus berbunyi sampai dimatikan manual. Perkiraan token memakai pengali 3x: 1 token setara sekitar 60 HP monster.",
+        analysisIdle: "Isi waktu ke serangan berikutnya untuk memulai hitung mundur dan pengecekan alarm.",
+        analysisCounting: "Hitung mundur berjalan. Serangan berikutnya dalam {nextTime}. Sisa seluruh siklus {fullTime}. Alarm berbunyi saat sisa siklus kurang dari 10 menit.",
+        analysisAttackNow: "Peringatan: sisa seluruh siklus serangan kurang dari 10 menit. Alarm terus berbunyi sampai kamu menekan Matikan Alarm!",
+        analysisAlarmMuted: "Alarm sudah dimatikan, tetapi sisa seluruh siklus serangan masih kurang dari 10 menit.",
+        analysisFinished: "Seluruh siklus serangan sudah selesai. Isi lagi waktu ke serangan berikutnya.",
+        customStage: "Kustom"
+    },
+
+    es: {
+        home: "Inicio",
+        credit: "Creado por 大佬群",
+        customHpPlaceholder: "Ej.: 5000000",
+        minutesPlaceholder: "Introduce los minutos",
+        stageInfo: "Información de la etapa",
+        appTitle: "Calculadora de jefe",
+        language: "Idioma",
+        version12: "Versión de 12 etapas",
+        version16: "Versión de 16 etapas",
+        customHp: "Vida del monstruo personalizada",
+        customMonsterHp: "Vida máxima personalizada del monstruo",
+        nextAttackWarning: "Próximo ataque en",
+        soundOn: "Sonido activado",
+        soundOff: "Sonido desactivado",
+        stopAlarm: "Detener alarma",
+        inputArea: "Entrada de datos",
+        battleSettings: "Estado del combate",
+        reset: "Restablecer",
+        expectedKillTokens: "Fichas estimadas para derrotar al monstruo",
+        monsterCurrentHp: "Vida actual del monstruo",
+        nextAttackMinutes: "Tiempo hasta el próximo ataque (minutos)",
+        monsterMaxHp: "Vida máxima del monstruo",
+        monsterRemainingHp: "Vida restante del monstruo",
+        nextAttackCountdown: "Tiempo restante hasta el próximo ataque",
+        shieldCount: "Escudos",
+        fullAttackCycle: "Ciclo completo de ataques",
+        fullAttackCycleCountdown: "Tiempo restante del ciclo completo",
+        ruleTitle: "Reglas de ataque",
+        ruleText: "El personaje empieza con 3 escudos. Ciclo completo de ataques = tiempo hasta el próximo ataque + 15 × número de escudos. La cuenta atrás empieza al introducir el tiempo hasta el próximo ataque: primero cuenta el tiempo introducido y, al llegar a cero, se reinicia cada 15 minutos. Cuando quedan menos de 10 minutos del ciclo completo, la alarma suena hasta que la detengas. La estimación usa el multiplicador x3: 1 ficha equivale a unos 60 puntos de vida del monstruo.",
+        analysisIdle: "Introduce el tiempo hasta el próximo ataque para iniciar la cuenta atrás y la alarma.",
+        analysisCounting: "Cuenta atrás en marcha. Próximo ataque en {nextTime}. Quedan {fullTime} del ciclo completo. La alarma sonará cuando queden menos de 10 minutos del ciclo.",
+        analysisAttackNow: "Alerta: quedan menos de 10 minutos del ciclo completo de ataques. ¡La alarma sonará hasta que pulses Detener alarma!",
+        analysisAlarmMuted: "Alarma detenida, pero aún quedan menos de 10 minutos del ciclo completo de ataques.",
+        analysisFinished: "El ciclo completo de ataques ha terminado. Vuelve a introducir el tiempo hasta el próximo ataque.",
+        customStage: "Personalizado"
+    },
+
+    pt: {
+        home: "Início",
+        credit: "Criado por 大佬群",
+        customHpPlaceholder: "Ex.: 5000000",
+        minutesPlaceholder: "Informe os minutos",
+        stageInfo: "Informações da fase",
+        appTitle: "Calculadora de chefe",
+        language: "Idioma",
+        version12: "Versão de 12 fases",
+        version16: "Versão de 16 fases",
+        customHp: "Vida do monstro personalizada",
+        customMonsterHp: "Vida máxima personalizada do monstro",
+        nextAttackWarning: "Próximo ataque em",
+        soundOn: "Som ligado",
+        soundOff: "Som desligado",
+        stopAlarm: "Parar alarme",
+        inputArea: "Entrada de dados",
+        battleSettings: "Estado da batalha",
+        reset: "Redefinir",
+        expectedKillTokens: "Fichas estimadas para derrotar o monstro",
+        monsterCurrentHp: "Vida atual do monstro",
+        nextAttackMinutes: "Tempo até o próximo ataque (minutos)",
+        monsterMaxHp: "Vida máxima do monstro",
+        monsterRemainingHp: "Vida restante do monstro",
+        nextAttackCountdown: "Tempo restante até o próximo ataque",
+        shieldCount: "Escudos",
+        fullAttackCycle: "Ciclo completo de ataques",
+        fullAttackCycleCountdown: "Tempo restante do ciclo completo",
+        ruleTitle: "Regras de ataque",
+        ruleText: "O personagem começa com 3 escudos. Ciclo completo de ataques = tempo até o próximo ataque + 15 × número de escudos. A contagem começa quando você informa o tempo até o próximo ataque: primeiro conta o tempo informado e, ao chegar a zero, reinicia a cada 15 minutos. Quando faltam menos de 10 minutos para o fim do ciclo completo, o alarme toca até você desligá-lo. A estimativa usa o multiplicador de 3x: 1 ficha equivale a cerca de 60 pontos de vida do monstro.",
+        analysisIdle: "Informe o tempo até o próximo ataque para iniciar a contagem e o alarme.",
+        analysisCounting: "Contagem em andamento. Próximo ataque em {nextTime}. Restam {fullTime} do ciclo completo. O alarme toca quando faltarem menos de 10 minutos do ciclo.",
+        analysisAttackNow: "Alerta: faltam menos de 10 minutos do ciclo completo de ataques. O alarme vai tocar até você apertar Parar alarme!",
+        analysisAlarmMuted: "Alarme desligado, mas ainda faltam menos de 10 minutos do ciclo completo de ataques.",
+        analysisFinished: "O ciclo completo de ataques terminou. Informe novamente o tempo até o próximo ataque.",
+        customStage: "Personalizado"
     }
 };
 
+// 手機版語言按鈕上的短名稱
+const LANGUAGE_SHORT = {
+    "zh-Hant": "中文",
+    en: "EN",
+    vi: "VI",
+    ja: "JA",
+    ko: "KO",
+    th: "TH",
+    id: "ID",
+    es: "ES",
+    pt: "PT"
+};
+
+const DEFAULT_LANGUAGE = "zh-Hant";
+
+/** 全站（所有攻略頁）共用的語言設定，只在使用者手動切換時寫入 */
+const SHARED_LANGUAGE_KEY = "coin999_lang";
+
+/** 舊版只給本頁用的語言設定，只讀不寫 */
+const OLD_LANGUAGE_KEY = "monsterWarningLang";
+
+function matchLanguage(value) {
+    const code = String(value || "");
+
+    if (/^zh/i.test(code)) return "zh-Hant";
+    if (/^pt/i.test(code)) return "pt";
+
+    return Object.hasOwn(i18n, code) ? code : null;
+}
+
+function readStoredLanguage(key) {
+    try {
+        return matchLanguage(localStorage.getItem(key));
+    } catch {
+        return null;
+    }
+}
+
+function getInitialLanguage() {
+    return matchLanguage(new URLSearchParams(location.search).get("lang")) ||
+        readStoredLanguage(SHARED_LANGUAGE_KEY) ||
+        readStoredLanguage(OLD_LANGUAGE_KEY) ||
+        DEFAULT_LANGUAGE;
+}
+
 let state = {
-    language: localStorage.getItem("monsterWarningLang") || "zh",
+    language: getInitialLanguage(),
     version: 12,
     stageIndex: 0,
     customMode: false,
@@ -182,6 +467,7 @@ let timerInterval = null;
 
 const dom = {
     languageSelect: document.getElementById("languageSelect"),
+    languageShort: document.getElementById("languageShort"),
 
     version12Btn: document.getElementById("version12Btn"),
     version16Btn: document.getElementById("version16Btn"),
@@ -419,17 +705,47 @@ function tickCountdown() {
 }
 
 function applyLanguage() {
-    document.documentElement.lang =
-        state.language === "zh" ? "zh-TW" : state.language === "vi" ? "vi" : "en";
+    document.documentElement.lang = state.language;
+    document.title = t("appTitle");
+    dom.languageSelect.value = state.language;
+    dom.languageShort.textContent = LANGUAGE_SHORT[state.language];
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
         const key = node.dataset.i18n;
         node.textContent = t(key);
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+        node.placeholder = t(node.dataset.i18nPlaceholder);
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+        node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+    });
+
     renderStages();
     updateSoundButton();
     updateAll();
+}
+
+/** 使用者手動選語言：寫入共用設定，並移除網址的 ?lang= 以免重新整理後被蓋回 */
+function chooseLanguage(language) {
+    state.language = language;
+
+    try {
+        localStorage.setItem(SHARED_LANGUAGE_KEY, language);
+    } catch {
+        // 無法儲存時仍可切換本次顯示的語言
+    }
+
+    const url = new URL(location.href);
+
+    if (url.searchParams.has("lang")) {
+        url.searchParams.delete("lang");
+        history.replaceState(history.state, "", url);
+    }
+
+    applyLanguage();
 }
 
 function setVersion(version) {
@@ -768,12 +1084,8 @@ function playBeep() {
 }
 
 function bindEvents() {
-    dom.languageSelect.value = state.language;
-
     dom.languageSelect.addEventListener("change", (event) => {
-        state.language = event.target.value;
-        localStorage.setItem("monsterWarningLang", state.language);
-        applyLanguage();
+        chooseLanguage(event.target.value);
     });
 
     dom.version12Btn.addEventListener("click", () => setVersion(12));
@@ -853,6 +1165,22 @@ function bindEvents() {
     window.addEventListener("beforeunload", () => {
         stopAlarmSound();
         stopTimerLoop();
+    });
+
+    // 按「上一頁」從瀏覽器快取回來：恢復倒數，並套用在其他頁面改過的語言
+    window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+
+        if (state.hasStartedCountdown) {
+            startTimerLoop();
+        }
+
+        const language = readStoredLanguage(SHARED_LANGUAGE_KEY);
+
+        if (language && language !== state.language) {
+            state.language = language;
+            applyLanguage();
+        }
     });
 }
 
